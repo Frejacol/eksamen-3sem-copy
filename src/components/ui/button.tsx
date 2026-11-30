@@ -26,6 +26,8 @@ const buttonVariants = cva(
           "border-y-2 border-x-0 border-white text-secondary-text place-self-end w-[10em]",
 
         carousel: "bg-black/30 border-2 border-white p-2 text-white",
+        paginationActive: "text-secondary-text underline",
+        paginationNoActive: "text-secondary-text",
       },
 
       size: {

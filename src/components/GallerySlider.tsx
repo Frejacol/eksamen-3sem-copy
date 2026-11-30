@@ -128,7 +128,7 @@ const GallerySlider = ({ images }: GallerySliderProps) => {
                       <h5>NIGHT CLUB PARTY</h5>
                       <p className="text-primary-text">{image.description}</p>
                       <Button variant="formButton" className="self-end h-10">
-                        BOOK NOW
+                        READ MORE
                       </Button>
                     </div>
                   </div>

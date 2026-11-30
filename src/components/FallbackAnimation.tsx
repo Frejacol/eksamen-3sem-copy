@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const FallbackAnimation = () => {
   return (
-    <section className="bg-background h-screen">
+    <section className="bg-background h-screen w-auto">
       <Image
         src="/loader/madbars.gif"
         alt="fallbackloading"
