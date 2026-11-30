@@ -5,6 +5,7 @@ import GallerySection from "@/components/GallerySection";
 import FeaturedEventsSection from "@/components/FeaturedEventsSection";
 import { Suspense } from "react";
 import FallbackAnimation from "@/components/FallbackAnimation";
+import NewsLetter from "@/components/NewsLetter";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <WelcomeSection />
         <FeaturedEventsSection />
         <GallerySection />
+        <NewsLetter />
       </Suspense>
     </>
   );
