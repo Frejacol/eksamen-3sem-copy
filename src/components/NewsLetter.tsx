@@ -1,4 +1,5 @@
 import { Button } from "./ui/button";
+import { newsletterSubscription } from "@/app/actions/actions";
 
 const NewsLetter = () => {
   return (
@@ -9,7 +10,7 @@ const NewsLetter = () => {
           Subscribe to our newsletter and never miss an <span className="text-active-nav">Event</span>
         </p>
       </div>
-      <form>
+      <form action={newsletterSubscription}>
         <div className="flex justify-center gap-4 items-end">
           <input name="email" type="email" placeholder="Enter Your Email" className="border-b-2 border-white placeholder:text-secondary-text py-4 px-3 w-125 my-5 text-secondary-text" />
           <Button variant="formButton" size="formButton" type="submit" className="text-secondary-text">
