@@ -44,6 +44,7 @@ const TableOverview = ({ hasEvent, bookedTables }: TableOverviewType) => {
       </div>
       <div className="grid">
         <div className="col-start-1 row-start-1 max-md:min-w-0 max-md:overflow-x-scroll max-md:snap-x max-md:snap-mandatory">
+          {/* fik hjælp af AI til jeg skulle bruge fieldset for ikke at sætte disabled på alle radioknapper */}
           <fieldset disabled={!hasEvent}>
             <div className="grid grid-cols-5 md:place-self-center gap-4 max-md:w-max">
               {tables.map((table) => (
@@ -51,6 +52,7 @@ const TableOverview = ({ hasEvent, bookedTables }: TableOverviewType) => {
                   key={table.tableNumber}
                   className="relative before:absolute has-checked:before:bg-active-nav has-disabled:cursor-default has-disabled:before:bg-red-700 before:mix-blend-overlay before:content-[''] before:w-full before:h-full grid snap-center cursor-pointer"
                 >
+                  {/* Fik hjælp af AI til at sætte bordene som radioknapper */}
                   <input disabled={bookedTables.includes(String(table.tableNumber))} onChange={handleTableChange} type="radio" name="table" value={table.tableNumber} className="sr-only" />
                   <Image src={table.src} alt={`Table for ${table.seats}`} width="300" height="300" className="col-start-1 row-start-1"></Image>
                   <p className="col-start-1 row-start-1 text-secondary-text font-bold place-self-center text-size-m relative z-3">{table.tableNumber}</p>

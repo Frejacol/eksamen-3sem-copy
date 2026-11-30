@@ -19,10 +19,12 @@ const NavBar = () => {
     if (href === "/") {
       return href === pathname ? "text-active-nav" : "text-secondary-text";
     } else {
+      // Fik hjælpe af AI til hvordan man kunne beholde links som aktive selv når stien er længere
       return pathname.startsWith(href) ? "text-active-nav" : "text-secondary-text";
     }
   };
 
+  // Fik hjælp af AI til hvad man skulle sætte else statementet til
   const activePage = (href: string) => {
     if (href === "/") {
       return href === pathname ? "page" : undefined;

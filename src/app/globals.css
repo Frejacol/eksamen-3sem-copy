@@ -90,6 +90,7 @@ body {
   }
 }
 
+/* AI hjalp med at finde de rette vikler efter at have siddet med det i noget tid */
 figure::before {
   clip-path: polygon(100% 0, 0 100%, 0 0);
 }
@@ -110,6 +111,7 @@ figure::after {
   anchor-name: --nav-line;
 }
 
+/* AI hjalp med hvordan jeg både satte hover og focus-visible på */
 .desktop-nav:has(a:is(:hover, :focus-visible)) a[aria-current="page"]:not(:hover, :focus-visible) {
   anchor-name: none;
 }
@@ -122,6 +124,7 @@ figure::after {
   transition-delay: 0ms;
 }
 
+/* AI hjalp med debugging af transition og forslog at dele den op i de 4 properies */
 .desktop-nav::before {
   position-anchor: --nav-line;
   left: anchor(left);
