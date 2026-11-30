@@ -22,6 +22,7 @@ type Props = {
 } & React.ComponentProps<"select">;
 
 const EventSelect = ({ events, onChange, ...props }: Props) => {
+  // Fik hjælp af AI til både event type (TypeScript) og fik lidt hjælp til hvordan query string skulle ændres ved ændring af select
   const router = useRouter();
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     onChange?.(e);
@@ -30,12 +31,7 @@ const EventSelect = ({ events, onChange, ...props }: Props) => {
 
   return (
     <div className="relative">
-      <select
-        {...props}
-        id="chooseEvent"
-        className="placeholder:text-secondary-text text-secondary-text border px-3 py-6 appearance-none w-full h-full cursor-pointer"
-        onChange={handleChange}
-      >
+      <select {...props} id="chooseEvent" className="placeholder:text-secondary-text text-secondary-text border px-3 py-6 appearance-none w-full h-full cursor-pointer" onChange={handleChange}>
         <option value="">Choose Night</option>
         {events.map((event) => (
           <option key={event.id} value={event.id}>
