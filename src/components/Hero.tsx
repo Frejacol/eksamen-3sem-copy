@@ -21,7 +21,7 @@ const Hero = () => {
     <section className="full-bleed grid bg-background overflow-hidden">
       {heroImg !== null && (
         <Image
-          className="col-start-1 row-start-1 w-full h-[30em] md:h-full opacity-35 object-cover scale-130"
+          className="col-start-1 row-start-1 w-full h-[30em] md:h-[89vh] md:w-full opacity-35 object-cover scale-130"
           src={imagesHero[heroImg].src}
           width={1200}
           height={800}
@@ -32,7 +32,7 @@ const Hero = () => {
       ;
       <div className="col-start-1 row-start-1 gap-2 md:gap-3 z-10 flex flex-col items-center justify-center text-center">
         <motion.div
-          className="w-full flex justify-center"
+          className="w-full h-auto flex justify-center"
           initial={{
             rotateX: 90,
             opacity: 0,
@@ -52,7 +52,7 @@ const Hero = () => {
           }}
         >
           <Image
-            className="md:w-1/2 h-auto"
+            className="md:w-1/2 md:h-auto"
             src="/icon/Logo.svg"
             width={400}
             height={400}
