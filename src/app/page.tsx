@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import FallbackAnimation from "@/components/FallbackAnimation";
 import NewsLetter from "@/components/NewsLetter";
 import LatestVideo from "@/components/LatestVideo";
+import NightClubTracks from "@/components/NightClubTracks";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <WelcomeSection />
         <FeaturedEventsSection />
         <GallerySection />
+        <NightClubTracks />
         <LatestVideo />
         <NewsLetter />
       </Suspense>
