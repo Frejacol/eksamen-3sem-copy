@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "./ui/button";
 import { EventCardType } from "@/types/types";
+import Link from "next/link";
 
 const EventCard = ({ event, imageRight = false }: EventCardType) => {
   return (
@@ -27,8 +28,13 @@ const EventCard = ({ event, imageRight = false }: EventCardType) => {
           <span className="text-secondary-text">{event.location}</span>
         </h4>
         <p className="text-primary-text">{event.description}</p>
-        <Button variant="formButton" size="formButton" className="mt-10 md:mt-30">
-          READ MORE
+        <Button
+          asChild
+          variant="formButton"
+          size="formButton"
+          className="mt-10 md:mt-30 place-self-center md:place-self-end"
+        >
+          <Link href={`/events/${event.slug}`}>READ MORE</Link>
         </Button>
       </div>
     </section>
