@@ -1,32 +1,8 @@
 import NavBar from "@/components/NavBar";
 import SubpageHero from "@/components/SubpageHero";
 import BookingForm from "@/components/BookingForm";
-
-interface NightclubEvent {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  isFeatured: boolean;
-  asset: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-}
-
-interface ReservationType {
-  name: string;
-  email: string;
-  table: string;
-  guests: string;
-  date: string;
-  phone: string;
-  eventId: number;
-  id: number;
-}
+import { NightclubEventType } from "@/types/types";
+import { ReservationType } from "@/types/types";
 
 export default async function BookTable({ searchParams }: { searchParams: Promise<{ eventId?: string; table?: string }> }) {
   const { eventId, table } = await searchParams;
@@ -34,7 +10,7 @@ export default async function BookTable({ searchParams }: { searchParams: Promis
   const getEvents = await fetch("https://night-club-api-eksamen.onrender.com/events", {
     method: "GET",
   });
-  const events: NightclubEvent[] = await getEvents.json();
+  const events: NightclubEventType[] = await getEvents.json();
 
   let bookings: ReservationType[] = [];
 
