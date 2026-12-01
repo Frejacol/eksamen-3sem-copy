@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "./ui/button";
+import Link from "next/link";
 
 interface NightclubEvent {
   id: number;
@@ -65,11 +66,12 @@ const EventCard = ({ event, imageRight = false }: EventCardProps) => {
         </h4>
         <p className="text-primary-text">{event.description}</p>
         <Button
+          asChild
           variant="formButton"
           size="formButton"
-          className="mt-10 md:mt-30"
+          className="mt-10 md:mt-30 place-self-center md:place-self-end"
         >
-          READ MORE
+          <Link href={`/events/${event.slug}`}>READ MORE</Link>
         </Button>
       </div>
     </section>
