@@ -157,3 +157,7 @@ export type PaginationLinkType = {
   isActive?: boolean;
 } & Pick<ComponentProps<typeof Button>, "size"> &
   ComponentProps<"a">;
+
+export interface EventDetailTypes {
+  event: NightclubEventType;
+}

@@ -1,49 +1,12 @@
 import Image from "next/image";
 import { Button } from "./ui/button";
+import { NightclubEventType } from "@/types/types";
+import { EventDetailTypes } from "@/types/types";
 
-interface NightclubEvent {
-  id: number;
-  slug: string;
-  title: string;
-  date: string;
-  description: string;
-  content: string;
-  location: string;
-  doorsOpen: string;
-  category: string;
-  ageLimit: string;
-  price: string;
-  lineup: string[];
-  schedule: ScheduleItem[];
-
-  asset: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-  heroAsset: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-}
-
-type EventDetailProps = {
-  event: NightclubEvent;
-};
-
-const EventDetail = ({ event }: EventDetailProps) => {
+const EventDetail = ({ event }: EventDetailTypes) => {
   return (
     <section className="mt-5 mb-20 md:mt-30 md:mb-30">
-      <Image
-        src={`https://night-club-api-eksamen.onrender.com${event.heroAsset.url}`}
-        alt={event.heroAsset.alt}
-        width={event.heroAsset.width}
-        height={event.heroAsset.height}
-        className="w-full h-[50vh] object-cover"
-      />
+      <Image src={`https://night-club-api-eksamen.onrender.com${event.heroAsset.url}`} alt={event.heroAsset.alt} width={event.heroAsset.width} height={event.heroAsset.height} className="w-full h-[50vh] object-cover" />
       <div className="flex flex-col md:flex-row mt-10 gap-6 ">
         <div className="relative text-accent w-full md:w-1/3 flex flex-col gap-4 border border-accent p-10 ">
           <figure className="absolute top-0 left-0 w-15 h-15 before:content-[''] before:absolute before:inset-0 before:bg-active-nav" />
@@ -64,12 +27,10 @@ const EventDetail = ({ event }: EventDetailProps) => {
             </span>
           </h3>
           <h3>
-            Location ·{" "}
-            <span className="text-primary-text">{event.location}</span>{" "}
+            Location · <span className="text-primary-text">{event.location}</span>{" "}
           </h3>
           <h3>
-            Category ·{" "}
-            <span className="text-primary-text">{event.category}</span>
+            Category · <span className="text-primary-text">{event.category}</span>
           </h3>
 
           <div>
@@ -98,16 +59,11 @@ const EventDetail = ({ event }: EventDetailProps) => {
               Price: <span className="text-primary-text">{event.price}</span>
             </h3>
             <h3>
-              Age Limit:{" "}
-              <span className="text-primary-text">{event.ageLimit}</span>
+              Age Limit: <span className="text-primary-text">{event.ageLimit}</span>
             </h3>
           </div>
 
-          <Button
-            variant="formButton"
-            size="formButton"
-            className="place-self-center"
-          >
+          <Button variant="formButton" size="formButton" className="place-self-center">
             BOOK NOW
           </Button>
           <figure className="absolute bottom-0 right-0 w-15 h-15 after:content-[''] after:absolute after:inset-0 after:bg-active-nav" />
