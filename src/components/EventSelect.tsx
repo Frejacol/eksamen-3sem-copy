@@ -1,27 +1,9 @@
 "use client";
 import { IoIosArrowDown } from "react-icons/io";
 import { useRouter } from "next/navigation";
+import { SelectType } from "@/types/types";
 
-interface NightclubEvent {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  isFeatured: boolean;
-  asset: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-}
-
-type Props = {
-  events: NightclubEvent[];
-} & React.ComponentProps<"select">;
-
-const EventSelect = ({ events, onChange, ...props }: Props) => {
+const EventSelect = ({ events, onChange, ...props }: SelectType) => {
   // Fik hjælp af AI til både event type (TypeScript) og fik lidt hjælp til hvordan query string skulle ændres ved ændring af select
   const router = useRouter();
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {

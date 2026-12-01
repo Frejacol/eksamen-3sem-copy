@@ -2,30 +2,16 @@ import SectionTitles from "./SectionTitles";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-
-interface NightclubEvent {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  isFeatured: boolean;
-  asset: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-}
+import { NightclubEventType } from "@/types/types";
 
 const FeaturedEvents = async () => {
   const response = await fetch("https://night-club-api-eksamen.onrender.com/events", {
     method: "GET",
   });
   const events = await response.json();
-  const featuredEvents = events.filter((event: NightclubEvent) => event.isFeatured);
+  const featuredEvents = events.filter((event: NightclubEventType) => event.isFeatured);
 
-  return featuredEvents.map((featuredEvent: NightclubEvent) => (
+  return featuredEvents.map((featuredEvent: NightclubEventType) => (
     <article key={featuredEvent.id} className="group">
       <div className="relative overflow-hidden">
         <figure className="group-hover:absolute group-hover:top-0 group-hover:left-0 group-hover:w-20 group-hover:h-20 group-hover:before:content-[''] group-hover:before:absolute group-hover:before:inset-0 group-hover:before:bg-active-nav group-hover:before:z-10 opacity-0 group-hover:opacity-100 -translate-y-10 transition-all duration-300 ease-in group-hover:translate-y-0 z-3"></figure>

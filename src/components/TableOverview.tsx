@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MdOutlineSwipe } from "react-icons/md";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
+import { TableOverviewType } from "@/types/types";
 
 const tables = [
   { tableNumber: 1, seats: 4, src: "/table/table_1.png" },
@@ -21,11 +22,6 @@ const tables = [
   { tableNumber: 14, seats: 4, src: "/table/table_1.png" },
   { tableNumber: 15, seats: 8, src: "/table/table_3.png" },
 ];
-
-type TableOverviewType = {
-  hasEvent: boolean;
-  bookedTables: string[];
-};
 
 const TableOverview = ({ hasEvent, bookedTables }: TableOverviewType) => {
   const router = useRouter();
