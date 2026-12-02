@@ -78,8 +78,8 @@ export type SelectType = {
 export interface FooterType {
   className?: string;
   imgClassName?: string;
-  img?: string;
-  alt?: string;
+  img: string;
+  alt: string;
   text?: string;
   time?: string;
   title?: string;
