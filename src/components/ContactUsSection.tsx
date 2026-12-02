@@ -1,15 +1,12 @@
 "use client";
 import FormInput from "@/components/FormInput";
-import { useState } from "react";
-import * as z from "zod";
 import FormTextArea from "@/components/FormTextArea";
+import { useState } from "react";
+import { contactSchema, type ContactForm } from "@/schema/formSchema";
 import { Button } from "./ui/button";
 import { sendContactInfo } from "@/app/actions/actions";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { contactSchema } from "@/schema/formSchema";
-
-type ContactForm = z.infer<typeof contactSchema>;
 
 const initialState = {
   name: "",

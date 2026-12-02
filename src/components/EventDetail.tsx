@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "./ui/button";
+import Link from "next/link";
 
 interface NightclubEvent {
   id: number;
@@ -36,13 +37,13 @@ type EventDetailProps = {
 
 const EventDetail = ({ event }: EventDetailProps) => {
   return (
-    <section className="mt-5 mb-20 md:mt-30 md:mb-30">
+    <section className="mt-5 mb-20 md:mt-30 md:mb-20">
       <Image
         src={`https://night-club-api-eksamen.onrender.com${event.heroAsset.url}`}
         alt={event.heroAsset.alt}
         width={event.heroAsset.width}
         height={event.heroAsset.height}
-        className="w-full h-[50vh] object-cover"
+        className="col-[full]! w-full h-auto md:h-[50vh] object-cover"
       />
       <div className="flex flex-col md:flex-row mt-10 gap-6 ">
         <div className="relative text-accent w-full md:w-1/3 flex flex-col gap-4 border border-accent p-10 ">
@@ -104,17 +105,18 @@ const EventDetail = ({ event }: EventDetailProps) => {
           </div>
 
           <Button
+            asChild
             variant="formButton"
             size="formButton"
             className="place-self-center"
           >
-            BOOK NOW
+            <Link href={`/book-table?eventId=${event.id}`}>BOOK NOW</Link>
           </Button>
           <figure className="absolute bottom-0 right-0 w-15 h-15 after:content-[''] after:absolute after:inset-0 after:bg-active-nav" />
         </div>
 
         <div className="text-primary-text w-full md:w-2/3">
-          <h3 className="text-accent text-4xl">ABOUT THE EVENT</h3>
+          <h3 className="text-accent text-4xl font-medium">ABOUT THE EVENT</h3>
           <p className="mt-5 text-size-s">{event.content}</p>
         </div>
       </div>
