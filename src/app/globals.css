@@ -134,3 +134,55 @@ figure::after {
   transition-duration: 300ms;
   transition-delay: 200ms;
 }
+
+.music-player {
+  .rhap_container {
+    background-color: var(--color-background);
+    box-shadow: none;
+    line-height: 2;
+    padding: 1em 3em;
+  }
+
+  .rhap_header {
+    color: var(--color-secondary-text);
+    font-size: var(--text-size-m);
+    text-transform: uppercase;
+    font-weight: var(--text-semibold);
+  }
+
+  .rhap_progress-bar-show-download {
+    background-color: var(--color-secondary-text);
+  }
+
+  .rhap_progress-filled {
+    background-color: var(--color-active-nav);
+  }
+
+  .rhap_download-progress {
+    background-color: var(--color-event-information);
+  }
+
+  .rhap_progress-indicator {
+    background: var(--color-secondary-text);
+  }
+
+  .rhap_volume-bar {
+    background: var(--color-active-nav);
+  }
+
+  .rhap_volume-indicator {
+    background: var(--color-secondary-text);
+  }
+
+  .rhap_volume-controls {
+    color: var(--color-secondary-text);
+  }
+
+  .rhap_button-clear {
+    color: var(--color-secondary-text);
+  }
+
+  .rhap_time {
+    color: var(--color-secondary-text);
+  }
+}
