@@ -80,11 +80,15 @@ export interface FooterType {
   imgClassName?: string;
   img: string;
   alt: string;
-  text?: string;
-  time?: string;
-  title?: string;
-  infoOne?: string;
-  infoTwo?: string;
+  text: string;
+  time: string;
+}
+
+export interface FooterInfoType {
+  title: string;
+  infoOne: string;
+  infoTwo: string;
+  className?: string;
 }
 
 export interface InputType {
