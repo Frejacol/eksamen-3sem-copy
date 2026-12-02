@@ -26,7 +26,7 @@ export default async function BookTable({ searchParams }: { searchParams: Promis
   const hasEvent = Boolean(eventId);
 
   return (
-    <section className="bg-background">
+    <section className="bg-background pb-10">
       <NavBar />
       <SubpageHero title="BOOK TABLE" />
       <BookingForm hasEvent={hasEvent} events={events} bookedTables={bookedTables} eventId={eventId} table={table} />

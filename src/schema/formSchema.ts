@@ -12,11 +12,7 @@ export const contactSchema = z.object({
 
   email: z.email({ message: "Indtast en gyldig e-mail" }).trim(),
 
-  content: z
-    .string()
-    .trim()
-    .min(1, { message: "Feltet må ikke være tomt" })
-    .max(2000, "Maks 2.000 tegn"),
+  content: z.string().trim().min(1, { message: "Feltet må ikke være tomt" }).max(2000, "Maks 2.000 tegn"),
 });
 
 export const reserveTableSchema = z.object({
@@ -32,14 +28,9 @@ export const reserveTableSchema = z.object({
 
   content: z.string().trim().max(2000, "Maks 2.000 tegn"),
 
-  tablenumber: z
-    .number({ message: "vælg et bord" })
-    .min(1, "Bordnummer skal være mindst 1"),
+  tablenumber: z.number({ message: "vælg et bord" }).min(1, "Bordnummer skal være mindst 1"),
 
-  guests: z
-    .number({ message: "Angiv antal gæster" })
-    .min(1, "Mindst 1 gæst")
-    .max(8, "Maks 8 gæster"),
+  guests: z.number({ message: "Angiv antal gæster" }).min(1, "Mindst 1 gæst").max(8, "Maks 8 gæster"),
 
   phone: z
     .string()
@@ -57,9 +48,9 @@ export const commentSchema = z.object({
 
   email: z.email({ message: "Indtast en gyldig e-mail" }).trim(),
 
-  content: z
-    .string()
-    .trim()
-    .min(1, { message: "Feltet må ikke være tomt" })
-    .max(2000, "Maks 2.000 tegn"),
+  content: z.string().trim().min(1, { message: "Feltet må ikke være tomt" }).max(2000, "Maks 2.000 tegn"),
+});
+
+export const newsletterSchema = z.object({
+  email: z.email({ message: "Enter a valid email" }).trim(),
 });
