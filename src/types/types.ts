@@ -78,13 +78,13 @@ export type SelectType = {
 export interface FooterType {
   className?: string;
   imgClassName?: string;
-  img: string;
-  alt: string;
-  text: string;
-  time: string;
-  title: string;
-  infoOne: string;
-  infoTwo: string;
+  img?: string;
+  alt?: string;
+  text?: string;
+  time?: string;
+  title?: string;
+  infoOne?: string;
+  infoTwo?: string;
 }
 
 export interface InputType {
