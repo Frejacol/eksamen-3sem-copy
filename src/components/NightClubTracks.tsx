@@ -4,6 +4,7 @@ import AudioPlayer from "react-h5-audio-player";
 import "react-h5-audio-player/lib/styles.css";
 import { useState } from "react";
 import Image from "next/image";
+import { GoPlay } from "react-icons/go";
 
 const songs = [
   {
@@ -54,9 +55,21 @@ const NightClubTracks = () => {
             return null;
           }
           return (
-            <button key={index} type="button" onClick={() => setCurrentIndex(index)} className="">
-              <Image src={song.thumbnail} width={100} height={100} alt={`${song.title}'s album cover`} className="w-50" />
-            </button>
+            <div key={index} className="group">
+              <div className="relative overflow-hidden">
+                <div className="grid grid-cols-1 col-start-1 row-start-1 group-hover:before:bg-background group-hover:before:content-[''] group-hover:before:absolute group-hover:before:w-full group-hover:before:opacity-50 group-hover:before:inset-0">
+                  <figure className="group-hover:absolute group-hover:top-0 group-hover:left-0 group-hover:w-10 group-hover:h-10 group-hover:before:content-[''] group-hover:before:absolute group-hover:before:inset-0 group-hover:before:bg-active-nav group-hover:before:z-10 opacity-0 group-hover:opacity-100 -translate-y-10 transition-all duration-300 ease-in group-hover:translate-y-0 z-3"></figure>
+                  <button type="button" onClick={() => setCurrentIndex(index)} className="grid">
+                    <Image src={song.thumbnail} width={100} height={100} alt={`${song.title}'s album cover`} className="w-50 col-start-1 row-start-1" />
+                    <GoPlay className="w-10 h-10 text-active-nav col-start-1 row-start-1 place-self-center opacity-0 group-hover:opacity-100 -translate-y-10 transition-all duration-300 ease-in group-hover:translate-y-0" />
+                    <div className="col-start-1 row-start-1 place-self-end w-full z-2 bg-background py-2 px-3 opacity-0 group-hover:opacity-100 translate-y-10 transition-all duration-300 ease-in group-hover:translate-y-0">
+                      <p className="font-semibold text-secondary-text pb-2 text-m m-auto">{song.title}</p>
+                    </div>
+                  </button>
+                  <figure className="group-hover:absolute group-hover:bottom-0 group-hover:right-0 group-hover:w-10 group-hover:h-10 after:content-[''] group-hover:after:absolute group-hover:after:inset-0 group-hover:after:bg-active-nav z-3"></figure>
+                </div>
+              </div>
+            </div>
           );
         })}
       </div>
