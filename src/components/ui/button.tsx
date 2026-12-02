@@ -13,8 +13,7 @@ const buttonVariants = cva(
           "before:content-[''] before:absolute before:-inset-0.5 before:pointer-events-none " +
           "before:border-t-2 before:border-r-2 before:border-white before:mask-radial-at-top-right before:mask-radial-to-30% ",
 
-        bookNow:
-          "bg-active-nav text-secondary-text z-10 opacity-0 group-hover:opacity-100",
+        bookNow: "bg-active-nav text-secondary-text z-10 opacity-0 group-hover:opacity-100",
 
         secondary:
           "relative bg-linear-160 from-btn-gradient-start to-btn-gradient-end text-secondary-text p-6 transition w-[10em] border-2 bg-clip-border " +
@@ -22,8 +21,7 @@ const buttonVariants = cva(
           "bg-origin-border before:content-[''] before:absolute before:-inset-0.5 before:pointer-events-none " +
           "before:border-t-2 before:border-r-2 before:border-white/80 before:mask-radial-at-top-right before:mask-radial-to-30% ",
 
-        formButton:
-          "border-y-2 border-x-0 border-white text-secondary-text place-self-end w-[10em]",
+        formButton: "border-y-2 border-x-0 border-white text-secondary-text place-self-end w-[10em]",
 
         carousel: "bg-black/30 border-2 border-white p-2 text-white",
         paginationActive: "text-secondary-text underline",
@@ -31,19 +29,16 @@ const buttonVariants = cva(
       },
 
       size: {
-        default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        default: "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         icon: "size-8",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
+        "icon-xs": "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
         bookNow: "px-7 py-3",
-        formButton: "py-3 px-10 my-5",
+        formButton: "py-3 px-10 mt-5",
       },
     },
     defaultVariants: {
@@ -65,15 +60,7 @@ function Button({
   }) {
   const Comp = asChild ? Slot.Root : "button";
 
-  return (
-    <Comp
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  );
+  return <Comp data-slot="button" data-variant={variant} data-size={size} className={cn(buttonVariants({ variant, size, className }))} {...props} />;
 }
 
 export { Button, buttonVariants };
