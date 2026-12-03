@@ -4,6 +4,7 @@ import EventDetail from "@/components/EventDetail";
 import EventComment from "@/components/EventCommentSection";
 import { NightclubEventType, CommentType } from "@/types/types";
 import { notFound } from "next/navigation";
+import { getEvents, getComments } from "@/fetch/fetches";
 
 export default async function SlugEvent({
   params,
@@ -12,21 +13,14 @@ export default async function SlugEvent({
 }) {
   const { slug } = await params;
 
-  const response = await fetch(
-    "https://night-club-api-eksamen.onrender.com/events",
-  );
-
-  const events: NightclubEventType[] = await response.json();
+  const events: NightclubEventType[] = await getEvents.json();
   const event = events.find((e) => e.slug === slug);
 
   if (!event) {
     notFound();
   }
 
-  const commentsResponse = await fetch(
-    "https://night-club-api-eksamen.onrender.com/comments",
-  );
-  const allComments: CommentType[] = await commentsResponse.json();
+  const allComments: CommentType[] = await getComments.json();
   const comments = allComments.filter((c) => c.eventId === event.id);
 
   return (

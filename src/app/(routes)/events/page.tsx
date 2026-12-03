@@ -10,6 +10,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { NightclubEventType } from "@/types/types";
+import { getEvents } from "@/fetch/fetches";
 
 export default async function Events({
   searchParams,
