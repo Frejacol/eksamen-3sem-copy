@@ -2,8 +2,8 @@ import NavBar from "@/components/NavBar";
 import SubpageHero from "@/components/SubpageHero";
 import EventDetail from "@/components/EventDetail";
 import EventComment from "@/components/EventCommentSection";
-import { NightclubEventType } from "@/types/types";
-import { CommentType } from "@/types/types";
+import { NightclubEventType, CommentType } from "@/types/types";
+import { notFound } from "next/navigation";
 
 export default async function SlugEvent({
   params,
@@ -18,6 +18,10 @@ export default async function SlugEvent({
 
   const events: NightclubEventType[] = await response.json();
   const event = events.find((e) => e.slug === slug);
+
+  if (!event) {
+    notFound();
+  }
 
   const commentsResponse = await fetch(
     "https://night-club-api-eksamen.onrender.com/comments",
