@@ -2,8 +2,7 @@
 @import "tw-animate-css";
 
 :root {
-  /* ==== Colors ==== */
-  /* PRIMITIVES */
+
   --color-pink-200: oklch(65.3% 0.242 9.3);
   --color-pink-100: oklch(64.2% 0.237 5.4);
   --color-pink-300: oklch(53.2% 0.197 9.4);
@@ -13,8 +12,7 @@
   --color-grey-100: oklch(82% 0 0);
   --color-grey-200: oklch(64.3% 0 0);
 
-  /* ==== Spacing ==== */
-  /* PRIMITIVES */
+  
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -30,7 +28,7 @@
 }
 
 @theme {
-  /* ==== Colors ==== */
+ 
   --color-active-nav: var(--color-pink-200);
   --color-primary-text: var(--color-grey-100);
   --color-secondary-text: var(--color-white);
@@ -42,7 +40,7 @@
   --color-btn-stroke: var(--color-white);
   --color-event-information: var(--color-pink-300);
 
-  /* ==== Spacing ==== */
+ 
   --space-inline-tight: var(--space-2);
   --space-s: var(--space-3);
   --space-m: var(--space-5);
@@ -52,7 +50,7 @@
   --space-section: var(--space-9);
   --space-gutter: var(--space-5);
 
-  /* ==== Typography ==== */
+  
   --text-size-xs: 0.9rem;
   --text-size-s: 1rem;
   --text-size-m: 1.5rem;

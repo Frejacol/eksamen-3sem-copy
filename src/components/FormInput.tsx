@@ -1,4 +1,3 @@
-import type { Ref, ChangeEventHandler, FocusEventHandler } from "react";
 import { InputType } from "@/types/types";
 
 const FormInput = ({ type, name, placeholder, value, readOnly, ref, onBlur, onChange }: InputType) => {

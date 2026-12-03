@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Button } from "./ui/button";
 import Link from "next/link";
-import { NightclubEventType } from "@/types/types";
 import { EventDetailTypes } from "@/types/types";
 
 const EventDetail = ({ event }: EventDetailTypes) => {
@@ -18,7 +17,7 @@ const EventDetail = ({ event }: EventDetailTypes) => {
         <div className="relative text-accent w-full md:w-1/3 flex flex-col gap-4 border border-accent p-10 ">
           <figure className="absolute top-0 left-0 w-15 h-15 before:content-[''] before:absolute before:inset-0 before:bg-active-nav" />
           <h3>
-            Date ·{" "}
+            Date ·{" "} {/*copilot satte disse tomme strings, og kunne se det tilføjede luft i mellem date og datoen, så vi beholdte dem*/}
             {new Date(event.date).toLocaleDateString("en-GB", {
               month: "long",
               day: "numeric",

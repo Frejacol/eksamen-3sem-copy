@@ -1,4 +1,3 @@
-import type { Ref, ChangeEventHandler, FocusEventHandler } from "react";
 import { TextAreaType } from "@/types/types";
 
 const FormTextArea = ({ name, placeholder, ref, onBlur, onChange }: TextAreaType) => {
