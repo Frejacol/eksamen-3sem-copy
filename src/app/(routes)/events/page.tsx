@@ -10,6 +10,8 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { NightclubEventType } from "@/types/types";
+import { Suspense } from "react";
+import FallbackAnimation from "@/components/FallbackAnimation";
 
 export default async function Events({
   searchParams,
@@ -32,50 +34,52 @@ export default async function Events({
     <>
       <NavBar />
       <SubpageHero title="EVENTS" />
-      <section className="bg-background bg-[url(/bg/pattern_bg.jpg)] md:pt-30 pb-20">
-        {events.map((event, index) => (
-          <EventCard
-            key={event.id}
-            event={event}
-            imageRight={index % 2 === 1}
-          />
-        ))}
+      <Suspense fallback={<FallbackAnimation />}>
+        <section className="bg-background bg-[url(/bg/pattern_bg.jpg)] md:pt-30 pb-20">
+          {events.map((event, index) => (
+            <EventCard
+              key={event.id}
+              event={event}
+              imageRight={index % 2 === 1}
+            />
+          ))}
 
-        <Pagination className="mt-20">
-          <PaginationContent className="text-secondary-text">
-            <PaginationItem>
-              <PaginationPrevious
-                href={`?page=${Math.max(1, currentPage - 1)}`}
-                className={`${currentPage === 1 ? "hidden" : ""}`}
-              />
-            </PaginationItem>
-            <div className="flex place-content-between gap-5">
+          <Pagination className="mt-20">
+            <PaginationContent className="text-secondary-text">
               <PaginationItem>
-                <PaginationLink href="?page=1" isActive={currentPage === 1}>
-                  1
-                </PaginationLink>
+                <PaginationPrevious
+                  href={`?page=${Math.max(1, currentPage - 1)}`}
+                  className={`${currentPage === 1 ? "hidden" : ""}`}
+                />
               </PaginationItem>
+              <div className="flex place-content-between gap-5">
+                <PaginationItem>
+                  <PaginationLink href="?page=1" isActive={currentPage === 1}>
+                    1
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="?page=2" isActive={currentPage === 2}>
+                    2
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="?page=3" isActive={currentPage === 3}>
+                    3
+                  </PaginationLink>
+                </PaginationItem>
+              </div>
+              <PaginationItem></PaginationItem>
               <PaginationItem>
-                <PaginationLink href="?page=2" isActive={currentPage === 2}>
-                  2
-                </PaginationLink>
+                <PaginationNext
+                  href={`?page=${Math.min(totalPages, currentPage + 1)}`}
+                  className={`${currentPage === totalPages ? "hidden" : ""}`}
+                />
               </PaginationItem>
-              <PaginationItem>
-                <PaginationLink href="?page=3" isActive={currentPage === 3}>
-                  3
-                </PaginationLink>
-              </PaginationItem>
-            </div>
-            <PaginationItem></PaginationItem>
-            <PaginationItem>
-              <PaginationNext
-                href={`?page=${Math.min(totalPages, currentPage + 1)}`}
-                className={`${currentPage === totalPages ? "hidden" : ""}`}
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
-      </section>
+            </PaginationContent>
+          </Pagination>
+        </section>
+      </Suspense>
     </>
   );
 }
