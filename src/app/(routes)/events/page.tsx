@@ -1,47 +1,78 @@
 import NavBar from "@/components/NavBar";
 import SubpageHero from "@/components/SubpageHero";
 import EventCard from "@/components/EventCard";
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import { NightclubEventType } from "@/types/types";
 import { getEvents } from "@/fetch/fetches";
 
-const eventsPrPage = 3;
-
-export default async function Events({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+export default async function Events({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const { page } = await searchParams;
   const currentPage = Number(page) || 1;
 
-  const events: NightclubEventType[] = await getEvents.json();
+  const response = await fetch(
+    `https://night-club-api-eksamen.onrender.com/events?_page=${currentPage}&_limit=3`,
+  );
+  const events: NightclubEventType[] = await response.json();
 
-  const totalPages = Math.ceil(events.length / eventsPrPage);
-  const start = (currentPage - 1) * eventsPrPage;
-  const eventsShown = events.slice(start, start + eventsPrPage);
+  //AI hjalp os med at finde frem til at response.header, så vi kunne arbejde med antallet af events//
+  const totalEvents = Number(response.headers.get("x-total-count"));
+  const totalPages = Math.ceil(totalEvents / 3);
 
   return (
     <>
       <NavBar />
       <SubpageHero title="EVENTS" />
       <section className="bg-background bg-[url(/bg/pattern_bg.jpg)] md:pt-30 pb-20">
-        {eventsShown.map((event, index) => (
-          <EventCard key={event.id} event={event} imageRight={index % 2 === 1} />
+        {events.map((event, index) => (
+          <EventCard
+            key={event.id}
+            event={event}
+            imageRight={index % 2 === 1}
+          />
         ))}
 
         <Pagination className="mt-20">
-          <PaginationContent>
+          <PaginationContent className="text-secondary-text">
             <PaginationItem>
-              <PaginationPrevious href={`?page=${Math.max(1, currentPage - 1)}`} />
+              <PaginationPrevious
+                href={`?page=${Math.max(1, currentPage - 1)}`}
+                className={`${page === "1" ? "hidden" : ""}`}
+              />
             </PaginationItem>
-
-            {/* Løsningen er under er AI genereret. Vi har brugt den for at pagination virker, men hvis tiden selv er der, vil vi gerne løse den selv ofc */}
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <PaginationItem key={p}>
-                <PaginationLink href={`?page=${p}`} isActive={p === currentPage}>
-                  {p}
+            <div className="flex place-content-between gap-5">
+              <PaginationItem>
+                <PaginationLink href="?page=1" isActive={page === "1"}>
+                  1
                 </PaginationLink>
               </PaginationItem>
-            ))}
+              <PaginationItem>
+                <PaginationLink href="?page=2" isActive={page === "2"}>
+                  2
+                </PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="?page=3" isActive={page === "3"}>
+                  3
+                </PaginationLink>
+              </PaginationItem>
+            </div>
+            <PaginationItem></PaginationItem>
             <PaginationItem>
-              <PaginationNext href={`?page=${Math.min(totalPages, currentPage + 1)}`} />
+              <PaginationNext
+                href={`?page=${Math.min(totalPages, currentPage + 1)}`}
+                className={`${page === "3" ? "hidden" : ""}`}
+              />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
