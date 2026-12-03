@@ -2,8 +2,6 @@
 import FormInput from "./FormInput";
 import FormTextArea from "./FormTextArea";
 import EventSelect from "./EventSelect";
-import { UseFormRegister, FieldErrors } from "react-hook-form";
-import type { BookForm } from "@/schema/formSchema";
 import { ValidationType } from "@/types/types";
 
 const BookATableForm = ({ events, register, errors }: ValidationType) => {

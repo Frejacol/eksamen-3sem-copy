@@ -5,7 +5,6 @@ import {
   reserveTableSchema,
   commentSchema,
 } from "@/schema/formSchema";
-import { email } from "zod";
 import type { NightclubEventType } from "@/types/types";
 
 export const createReservation = async (data: unknown) => {
@@ -46,8 +45,6 @@ export const createReservation = async (data: unknown) => {
   return { success: true, message: "Table booked!" };
 };
 
-// Contact Us - Post
-
 export const sendContactInfo = async (data: unknown) => {
   const result = contactSchema.safeParse(data);
 
@@ -73,9 +70,6 @@ export const sendContactInfo = async (data: unknown) => {
   return { success: true, message: "Message sent!" };
 };
 
-
-// Comment - post
-
 export const sendCommentInfo = async (data: unknown, eventId: number) => {
   const result = commentSchema.safeParse(data);
 
@@ -98,13 +92,19 @@ export const sendCommentInfo = async (data: unknown, eventId: number) => {
     return { success: false, message: "Something went wrong, try again" };
   }
 
+  revalidatePath("/events/[slug]");
   return { success: true, message: "Message sent!" };
+};
+
 export const newsletterSubscription = async (data: { email: string }) => {
-  const postSubscription = await fetch("https://night-club-api-eksamen.onrender.com/newsletters", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ email: data.email }),
-  });
+  const postSubscription = await fetch(
+    "https://night-club-api-eksamen.onrender.com/newsletters",
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: data.email }),
+    },
+  );
 
   if (postSubscription.status === 201) {
     return { success: true, message: "Thank you for subscribing!" };
