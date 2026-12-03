@@ -53,7 +53,7 @@ const EventCommentSection = ({
   };
 
   return (
-    <section>
+    <section className="mb-20">
       <SectionSubTitle
         title={`${comments.length} ${comments.length === 1 ? "COMMENT" : "COMMENTS"}`}
       />
