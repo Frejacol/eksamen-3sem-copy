@@ -21,6 +21,7 @@ export default function Home() {
         <NightClubTracks />
         <LatestVideo />
         <NewsLetter />
+        <h1>test</h1>
       </Suspense>
     </>
   );
