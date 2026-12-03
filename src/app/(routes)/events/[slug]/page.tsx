@@ -12,10 +12,11 @@ export default async function SlugEvent({ params }: { params: Promise<{ slug: st
   const events: NightclubEventType[] = await response.json();
   const event = events.find((e) => e.slug === slug);
 
-  // Taget fra AI da Vercel fejlede og vi ikke finde løsningen uden.
-  if (!event) {
-    notFound();
-  }
+  const commentsResponse = await fetch(
+    "https://night-club-api-eksamen.onrender.com/comments",
+  );
+  const allComments: CommentType[] = await commentsResponse.json();
+  const comments = allComments.filter((c) => c.eventId === event.id);
 
   return (
     <>
@@ -23,6 +24,7 @@ export default async function SlugEvent({ params }: { params: Promise<{ slug: st
       <SubpageHero title={event.title} />
       <section className="bg-[url(/bg/pattern_bg.jpg)]">
         <EventDetail event={event} />
+        <EventComment eventId={event.id} comments={comments} />
       </section>
     </>
   );
