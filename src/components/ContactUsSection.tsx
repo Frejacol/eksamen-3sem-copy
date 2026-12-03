@@ -7,7 +7,6 @@ import { Button } from "./ui/button";
 import { sendContactInfo } from "@/app/actions/actions";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { contactSchema } from "@/schema/formSchema";
 import { ContactFormType } from "@/types/types";
 
 const initialState = {
