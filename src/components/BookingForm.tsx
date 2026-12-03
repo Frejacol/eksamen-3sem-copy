@@ -9,37 +9,9 @@ import { createReservation } from "@/app/actions/actions";
 import { reserveTableSchema, type BookForm } from "@/schema/formSchema";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { BookingFormType } from "@/types/types";
 
-interface NightclubEvent {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  isFeatured: boolean;
-  asset: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-}
-
-interface BookingFormPropsType {
-  events: NightclubEvent[];
-  bookedTables: string[];
-  eventId?: string;
-  table?: string;
-  hasEvent: boolean;
-}
-
-const BookingForm = ({
-  events,
-  bookedTables,
-  eventId,
-  table,
-  hasEvent,
-}: BookingFormPropsType) => {
+const BookingForm = ({ events, bookedTables, eventId, table, hasEvent }: BookingFormType) => {
   const [serverMessage, setServerMessage] = useState("");
 
   const router = useRouter();
@@ -77,12 +49,7 @@ const BookingForm = ({
       <TableOverview hasEvent={hasEvent} bookedTables={bookedTables} />
       <SectionSubTitle title="BOOK A TABLE" />
       <BookATableForm events={events} register={register} errors={errors} />
-      <Button
-        disabled={isSubmitting}
-        variant="formButton"
-        size="formButton"
-        type="submit"
-      >
+      <Button disabled={isSubmitting} variant="formButton" size="formButton" type="submit">
         {isSubmitting ? "Reserving" : "RESERVE"}
       </Button>
       {serverMessage && <p className="text-white mt-3">{serverMessage}</p>}

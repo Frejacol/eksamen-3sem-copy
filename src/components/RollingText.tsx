@@ -1,6 +1,4 @@
-type RollingTextType = {
-  navLabel: string;
-};
+import { RollingTextType } from "@/types/types";
 
 const RollingText = ({ navLabel }: RollingTextType) => {
   const letters = navLabel.split("");

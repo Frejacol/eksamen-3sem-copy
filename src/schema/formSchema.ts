@@ -64,3 +64,7 @@ export const commentSchema = z.object({
     .min(1, { message: "Input must not be empty" })
     .max(2000, "Max 2.000 signs"),
 });
+
+export const newsletterSchema = z.object({
+  email: z.email({ message: "Enter a valid email" }).trim(),
+});

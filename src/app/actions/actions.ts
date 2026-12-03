@@ -6,22 +6,7 @@ import {
   commentSchema,
 } from "@/schema/formSchema";
 import { email } from "zod";
-
-interface NightclubEvent {
-  id: number;
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  isFeatured: boolean;
-  doorsOpen: string;
-  asset: {
-    url: string;
-    width: number;
-    height: number;
-    alt: string;
-  };
-}
+import type { NightclubEventType } from "@/types/types";
 
 export const createReservation = async (data: unknown) => {
   const result = reserveTableSchema.safeParse(data);
@@ -37,7 +22,7 @@ export const createReservation = async (data: unknown) => {
   if (!getEvent.ok) {
     return { success: false, message: "Event not found" };
   }
-  const event: NightclubEvent = await getEvent.json();
+  const event: NightclubEventType = await getEvent.json();
   const date = event.doorsOpen;
 
   const postReservation = await fetch(
@@ -88,17 +73,6 @@ export const sendContactInfo = async (data: unknown) => {
   return { success: true, message: "Message sent!" };
 };
 
-export const newsletterSubscription = async (formData: FormData) => {
-  const email = formData.get("email");
-  const postSubscription = await fetch(
-    "https://night-club-api-eksamen.onrender.com/newsletters",
-    {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ email }),
-    },
-  );
-};
 
 // Comment - post
 
@@ -125,4 +99,20 @@ export const sendCommentInfo = async (data: unknown, eventId: number) => {
   }
 
   return { success: true, message: "Message sent!" };
+export const newsletterSubscription = async (data: { email: string }) => {
+  const postSubscription = await fetch("https://night-club-api-eksamen.onrender.com/newsletters", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: data.email }),
+  });
+
+  if (postSubscription.status === 201) {
+    return { success: true, message: "Thank you for subscribing!" };
+  }
+
+  if (postSubscription.status === 409) {
+    return { success: false, message: "You are already subscribed!" };
+  }
+
+  return { success: false, message: "Something went wrong, try again" };
 };

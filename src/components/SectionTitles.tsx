@@ -1,8 +1,6 @@
-type SectionTitleProps = {
-  title: string;
-};
+import { SectionTitleType } from "@/types/types";
 
-const SectionTitles = ({ title }: SectionTitleProps) => {
+const SectionTitles = ({ title }: SectionTitleType) => {
   return (
     <section className="flex flex-col text-center gap-2 mt-20 mb-20 w-full">
       <h2 className="font-medium text-size-xl text-secondary-text">{title}</h2>

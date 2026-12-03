@@ -1,8 +1,5 @@
 import SectionTitles from "./SectionTitles";
-
-type SubHeroType = {
-  title: string;
-};
+import { SubHeroType } from "@/types/types";
 
 const SubpageHero = ({ title }: SubHeroType) => {
   return (
