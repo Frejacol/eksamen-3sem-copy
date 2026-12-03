@@ -3,6 +3,7 @@ import SubpageHero from "@/components/SubpageHero";
 import EventCard from "@/components/EventCard";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { NightclubEventType } from "@/types/types";
+import { getEvents } from "@/fetch/fetches";
 
 const eventsPrPage = 3;
 
@@ -10,8 +11,7 @@ export default async function Events({ searchParams }: { searchParams: Promise<{
   const { page } = await searchParams;
   const currentPage = Number(page) || 1;
 
-  const response = await fetch("https://night-club-api-eksamen.onrender.com/events");
-  const events: NightclubEventType[] = await response.json();
+  const events: NightclubEventType[] = await getEvents.json();
 
   const totalPages = Math.ceil(events.length / eventsPrPage);
   const start = (currentPage - 1) * eventsPrPage;

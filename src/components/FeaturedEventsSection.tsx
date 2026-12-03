@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { NightclubEventType } from "@/types/types";
+import { getEvents } from "@/fetch/fetches";
 
 const FeaturedEvents = async () => {
-  const response = await fetch("https://night-club-api-eksamen.onrender.com/events", {
-    method: "GET",
-  });
-  const events = await response.json();
-  const featuredEvents = events.filter((event: NightclubEventType) => event.isFeatured);
+  const events = await getEvents.json();
+  const featuredEvents = events.filter(
+    (event: NightclubEventType) => event.isFeatured,
+  );
 
   return featuredEvents.map((featuredEvent: NightclubEventType) => (
     <article key={featuredEvent.id} className="group">
@@ -24,12 +24,23 @@ const FeaturedEvents = async () => {
             height={featuredEvent.asset.height}
             className="w-full border-y-2 group-hover:border-active-nav col-start-1 row-start-1"
           />
-          <Button asChild variant="bookNow" size="bookNow" className="col-start-1 row-start-1 place-self-center opacity-0 group-hover:opacity-100 -translate-y-10 transition-all duration-300 ease-in group-hover:translate-y-0">
-            <Link href={`/book-table?eventId=${featuredEvent.id}`}>BOOK NOW</Link>
+          <Button
+            asChild
+            variant="bookNow"
+            size="bookNow"
+            className="col-start-1 row-start-1 place-self-center opacity-0 group-hover:opacity-100 -translate-y-10 transition-all duration-300 ease-in group-hover:translate-y-0"
+          >
+            <Link href={`/book-table?eventId=${featuredEvent.id}`}>
+              BOOK NOW
+            </Link>
           </Button>
           <div className="col-start-1 row-start-1 place-self-end z-2 bg-background py-4 px-3 opacity-0 group-hover:opacity-100 translate-y-10 transition-all duration-300 ease-in group-hover:translate-y-0">
-            <p className="font-semibold text-secondary-text pb-2 text-xl">{featuredEvent.title}</p>
-            <p className="font-light text-primary-text pr-8 text-s">{featuredEvent.excerpt}</p>
+            <p className="font-semibold text-secondary-text pb-2 text-xl">
+              {featuredEvent.title}
+            </p>
+            <p className="font-light text-primary-text pr-8 text-s">
+              {featuredEvent.excerpt}
+            </p>
             <figure className="group-hover:absolute group-hover:bottom-0 group-hover:right-0 group-hover:w-20 group-hover:h-20 after:content-[''] group-hover:after:absolute group-hover:after:inset-0 group-hover:after:bg-active-nav z-3"></figure>
           </div>
         </div>
@@ -37,7 +48,15 @@ const FeaturedEvents = async () => {
       <div className="bg-event-information py-2 px-4 md:flex place-content-between z-10 relative">
         <p className="text-secondary-text">{featuredEvent.title}</p>
         <p className="text-secondary-text ">
-          {new Date(featuredEvent.date).toLocaleDateString("en-US", { month: "long", day: "numeric" })} · {new Date(featuredEvent.date).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}
+          {new Date(featuredEvent.date).toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+          })}{" "}
+          ·{" "}
+          {new Date(featuredEvent.date).toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
         </p>
       </div>
     </article>
