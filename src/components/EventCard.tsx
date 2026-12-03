@@ -6,12 +6,25 @@ import Link from "next/link";
 const EventCard = ({ event, imageRight = false }: EventCardType) => {
   return (
     <section className="flex flex-col md:flex-row bg-background">
-      <div className={`col-[full]! md:row-start-1 md:w-1/2 ${imageRight ? "md:justify-self-end" : "md:justify-self-start"}`}>
-        <Image src={`https://night-club-api-eksamen.onrender.com${event.asset.url}`} alt={event.asset.alt} width={event.asset.width} height={event.asset.height} className="w-full h-full object-cover" />
+      {/* AI hjalp med ImageRight prop */}
+      <div
+        className={`col-[full]! md:row-start-1 md:w-1/2 ${imageRight ? "md:justify-self-end" : "md:justify-self-start"}`}
+      >
+        <Image
+          src={`https://night-club-api-eksamen.onrender.com${event.asset.url}`}
+          alt={event.asset.alt}
+          width={event.asset.width}
+          height={event.asset.height}
+          className="w-full h-full object-cover"
+        />
       </div>
 
-      <div className={`py-8 md:py-0 md:row-start-1 md:w-[calc(50%-2rem)] md:mt-10 flex flex-col gap-2 ${imageRight ? "md:justify-self-start" : "md:justify-self-end"}`}>
-        <h3 className="text-secondary-text text-size-m font-medium">{event.title}</h3>
+      <div
+        className={`py-8 md:py-0 md:row-start-1 md:w-[calc(50%-2rem)] md:mt-10 flex flex-col gap-2 ${imageRight ? "md:justify-self-start" : "md:justify-self-end"}`}
+      >
+        <h3 className="text-secondary-text text-size-m font-medium">
+          {event.title}
+        </h3>
         <h4 className=" flex gap-2 font-medium">
           <span className="text-accent">
             {new Date(event.date).toLocaleDateString("en-US", {

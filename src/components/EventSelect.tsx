@@ -7,6 +7,7 @@ const EventSelect = ({ events, onChange, ...props }: SelectType) => {
   // Fik hjælp af AI til både event type (TypeScript) og fik lidt hjælp til hvordan query string skulle ændres ved ændring af select
   const router = useRouter();
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    //AI gjorde mig opmærksom i en fejlfinding, at onChange ikke blev kaldt
     onChange?.(e);
     router.replace(`/book-table?eventId=${e.target.value}`, { scroll: false });
   };

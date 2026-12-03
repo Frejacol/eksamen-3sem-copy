@@ -12,7 +12,7 @@ const EventDetail = ({ event }: EventDetailTypes) => {
         alt={event.heroAsset.alt}
         width={event.heroAsset.width}
         height={event.heroAsset.height}
-        className="col-[full]! w-full h-auto md:h-[50vh] object-cover"
+        className="max-md:col-[full]! w-full h-auto md:h-[50vh] object-cover"
       />
       <div className="flex flex-col md:flex-row mt-10 gap-6 ">
         <div className="relative text-accent w-full md:w-1/3 flex flex-col gap-4 border border-accent p-10 ">
@@ -34,12 +34,16 @@ const EventDetail = ({ event }: EventDetailTypes) => {
             </span>
           </h3>
           <h3>
-            Location · <span className="text-primary-text">{event.location}</span>{" "}
+            Location ·{" "}
+            <span className="text-primary-text">{event.location}</span>{" "}
           </h3>
           <h3>
-            Category · <span className="text-primary-text">{event.category}</span>
+            Category ·{" "}
+            <span className="text-primary-text">{event.category}</span>
           </h3>
 
+          {/* AI hjalp med hvorfan man definere i Typescript at schedule er en array af objekter med time og label, og lineup er en array af strings*/}
+          {/* AI hjalp mig også i en retningen af løsningen med at mappe over arrayet og returnere et div med time og label */}
           <div>
             <h3>Schedule:</h3>
             <span className="text-primary-text">
@@ -66,7 +70,8 @@ const EventDetail = ({ event }: EventDetailTypes) => {
               Price: <span className="text-primary-text">{event.price}</span>
             </h3>
             <h3>
-              Age Limit: <span className="text-primary-text">{event.ageLimit}</span>
+              Age Limit:{" "}
+              <span className="text-primary-text">{event.ageLimit}</span>
             </h3>
           </div>
 
