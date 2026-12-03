@@ -1,10 +1,4 @@
-type CommentType = {
-  id: number;
-  eventId: number;
-  name: string;
-  content: string;
-  date: string;
-};
+import { CommentType } from "@/types/types";
 
 const EventCommentCard = ({ comment }: { comment: CommentType }) => {
   return (

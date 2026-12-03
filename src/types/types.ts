@@ -1,4 +1,9 @@
-import type { Ref, ChangeEventHandler, FocusEventHandler, ComponentProps } from "react";
+import type {
+  Ref,
+  ChangeEventHandler,
+  FocusEventHandler,
+  ComponentProps,
+} from "react";
 import type { UseFormRegister, FieldErrors } from "react-hook-form";
 import type { z } from "zod";
 import type { Button } from "@/components/ui/button";
@@ -164,4 +169,12 @@ export type PaginationLinkType = {
 
 export interface EventDetailTypes {
   event: NightclubEventType;
+}
+
+export interface CommentType {
+  id: number;
+  eventId: number;
+  name: string;
+  content: string;
+  date: string;
 }
