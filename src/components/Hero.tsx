@@ -10,6 +10,7 @@ const imagesHero = [
 ];
 
 const Hero = () => {
+  //AI hjalp mig med at debugge, da jeg fik hydration error, så den foreslog at sætte initiel state til null.
   const [heroImg, setHeroImg] = useState<number | null>(null);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ const Hero = () => {
       )}
       ;
       <div className="col-start-1 row-start-1 gap-2 md:gap-3 z-10 flex flex-col items-center justify-center text-center">
+        {/* AI hjalp med hvilke properties jeg skulle kigge på for at få en 3D effekt*/}
         <motion.div
           className="w-full h-auto flex justify-center"
           initial={{
