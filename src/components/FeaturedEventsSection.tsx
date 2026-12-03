@@ -6,7 +6,7 @@ import { NightclubEventType } from "@/types/types";
 import { getEvents } from "@/fetch/fetches";
 
 const FeaturedEvents = async () => {
-  const events = await getEvents.json();
+  const events = await getEvents();
   const featuredEvents = events.filter(
     (event: NightclubEventType) => event.isFeatured,
   );

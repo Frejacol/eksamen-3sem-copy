@@ -12,7 +12,8 @@ export default async function BookTable({
 }) {
   const { eventId, table } = await searchParams;
 
-  const events: NightclubEventType[] = await getEvents.json();
+  const events: NightclubEventType[] = await getEvents();
+
   const getBookings = await fetch(
     `https://night-club-api-eksamen.onrender.com/reservations?eventId=${eventId}`,
     {

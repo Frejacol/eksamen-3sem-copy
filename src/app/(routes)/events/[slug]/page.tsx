@@ -13,14 +13,14 @@ export default async function SlugEvent({
 }) {
   const { slug } = await params;
 
-  const events: NightclubEventType[] = await getEvents.json();
+  const events: NightclubEventType[] = await getEvents();
   const event = events.find((e) => e.slug === slug);
 
   if (!event) {
     notFound();
   }
 
-  const allComments: CommentType[] = await getComments.json();
+  const allComments: CommentType[] = await getComments();
   const comments = allComments.filter((c) => c.eventId === event.id);
 
   return (

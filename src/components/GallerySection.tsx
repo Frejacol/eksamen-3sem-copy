@@ -3,7 +3,7 @@ import SectionTitles from "./SectionTitles";
 import { getGallery } from "@/fetch/fetches";
 
 const GallerySection = async () => {
-  const images = await getGallery.json();
+  const images = await getGallery();
 
   return (
     <section className="full-bleed bg-background bg-[url(/bg/pattern_bg.jpg)]">
