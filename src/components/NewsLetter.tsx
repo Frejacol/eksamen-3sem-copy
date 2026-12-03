@@ -40,9 +40,9 @@ const NewsLetter = () => {
         </p>
       </div>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="grid grid-cols-[auto_auto] justify-center gap-4 items-end">
-          <input {...register("email")} type="email" placeholder="Enter Your Email" className="border-b-2 border-white placeholder:text-secondary-text py-4 px-3 w-125 text-secondary-text" />
-          <Button variant="formButton" size="formButton" type="submit" className="text-secondary-text">
+        <div className="grid md:grid-cols-[auto_auto] grid-cols-1 justify-center gap-4 items-end">
+          <input {...register("email")} type="email" placeholder="Enter Your Email" className="border-b-2 border-white placeholder:text-secondary-text py-4 px-3 md:w-125 w-full text-secondary-text" />
+          <Button variant="formButton" size="formButton" type="submit" className="text-secondary-text place-self-center">
             SUBSCRIBE
           </Button>
           {errors.email && <p className="text-red-500">{errors.email.message}</p>}
